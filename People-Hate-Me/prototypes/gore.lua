@@ -1,4 +1,5 @@
 -- Recolours the blood and gore that enemies spray when hit or killed, so it reads as human.
+require("sound-util")
 -- These particles are only used by enemies (biters, spitters, worms and their hit effects).
 
 local gore_tints =
@@ -39,6 +40,46 @@ for name, tint in pairs(gore_tints) do
   if particle and particle.pictures then
     tint_pictures(particle.pictures, tint)
   end
+end
+
+-- The wet bug splatter is the play-sound on a death explosion. There is no body-fall
+-- recording in the base game, so a death plays the dirt footstep people already walk with,
+-- once and louder, and only nearby, as the splatter did.
+local body_fall =
+{
+  category = "enemy",
+  variations = sound_variations("__base__/sound/walking/dirt-1", 10, 0.7),
+  aggregation = {max_count = 1, remove = true, count_already_playing = true},
+  audible_distance_modifier = 0.25,
+}
+
+local function sound_is_gore(sound)
+  if type(sound) ~= "table" or type(sound.variations) ~= "table" then
+    return false
+  end
+  for _, variation in pairs(sound.variations) do
+    local filename = type(variation) == "string" and variation or variation.filename
+    if type(filename) == "string" and filename:find("gore", 1, true) then
+      return true
+    end
+  end
+  return false
+end
+
+local function replace_gore(node)
+  if type(node) ~= "table" then
+    return
+  end
+  if node.type == "play-sound" and sound_is_gore(node.sound) then
+    node.sound = body_fall
+  end
+  for _, child in pairs(node) do
+    replace_gore(child)
+  end
+end
+
+for _, explosion in pairs(data.raw.explosion) do
+  replace_gore(explosion.created_effect)
 end
 
 -- With the gore setting off, deaths still bleed but no flesh is thrown.

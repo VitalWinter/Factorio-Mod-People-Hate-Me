@@ -156,10 +156,19 @@ for name, position in pairs(definitions.positions) do
     worm.damaged_trigger_effect = design.hit()
     worm.impact_category = "stone"
     worm.dying_explosion = {{name = position.gunner .. "-die"}, {name = "wall-explosion"}}
+    worm.factoriopedia_simulation = person.standing_scene(name, 1.5)
 
+    local icons = person.icons(look)
+    local die = data.raw.explosion[name:gsub("%-turret$", "-die")]
+    if die then
+      die.icon = nil
+      die.icons = icons
+    end
     for _, corpse_name in pairs{worm.corpse, worm.folded_state_corpse} do
       local corpse = data.raw["corpse"][corpse_name]
       if corpse then
+        corpse.icon = nil
+        corpse.icons = icons
         wreck(corpse, design, look)
       end
     end

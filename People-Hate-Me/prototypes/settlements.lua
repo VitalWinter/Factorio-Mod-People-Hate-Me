@@ -5,6 +5,7 @@
 local hit_effects = require("__base__.prototypes.entity.hit-effects")
 local kitbash = require("prototypes.kitbash")
 local corpses = require("prototypes.corpses")
+local person = require("prototypes.person")
 
 local add, building, ruin = kitbash.add, kitbash.building, kitbash.ruin
 local window, door, chimney, lamp, pane = kitbash.window, kitbash.door, kitbash.chimney, kitbash.lamp, kitbash.pane
@@ -101,6 +102,7 @@ for name, settlement in pairs(settlements) do
       table.insert(animations, {layers = design()})
     end
     spawner.graphics_set = {animations = animations, integration = paving()}
+    spawner.factoriopedia_simulation = person.standing_scene(name, 1)
     spawner.working_sound = nil
     spawner.dying_sound = nil
     spawner.damaged_trigger_effect = hit_effects.wall()

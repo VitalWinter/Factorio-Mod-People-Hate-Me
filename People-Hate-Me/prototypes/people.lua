@@ -44,16 +44,24 @@ local function water_reflection(look)
   return reflection
 end
 
--- The engineer's icon, badged with the tier's armor and, for gunmen, a gun.
-local function icons(look)
-  local layers = {{icon = "__core__/graphics/icons/entity/character.png"}}
-  if look.armor_icon then
-    table.insert(layers, {icon = "__base__/graphics/icons/" .. look.armor_icon .. ".png", scale = 0.25, shift = {8, 8}})
+local function use_icons(prototype, look)
+  prototype.icon = nil
+  prototype.icons = person.icons(look)
+end
+
+-- dying_explosion is a name, or a list of names or {name = ...} entries.
+local function use_icons_for_explosions(dying_explosion, look)
+  local entries = dying_explosion
+  if type(dying_explosion) ~= "table" or dying_explosion.name then
+    entries = {dying_explosion}
   end
-  if look.role == "ranged" then
-    table.insert(layers, {icon = "__base__/graphics/icons/submachine-gun.png", scale = 0.25, shift = {-8, 8}})
+  for _, entry in pairs(entries) do
+    local name = type(entry) == "string" and entry or entry.name
+    local explosion = name and data.raw.explosion[name]
+    if explosion then
+      use_icons(explosion, look)
+    end
   end
-  return layers
 end
 
 local function footsteps(look)
@@ -68,8 +76,7 @@ end
 local function humanize_unit(unit, look)
   local s = look.scale
 
-  unit.icon = nil
-  unit.icons = icons(look)
+  use_icons(unit, look)
 
   unit.run_animation = person.pose(look, "running")
   unit.distance_per_frame = 0.13 * s
@@ -97,6 +104,7 @@ local function humanize_unit(unit, look)
 end
 
 local function humanize_corpse(corpse, look)
+  use_icons(corpse, look)
   corpse.animation = {}
   for _, layers in pairs(person.fallen(look)) do
     table.insert(corpse.animation, {layers = layers})
@@ -116,6 +124,7 @@ for name, definition in pairs(definitions.people) do
   if unit then
     local look = person.look(definition)
     humanize_unit(unit, look)
+    use_icons_for_explosions(unit.dying_explosion, look)
     local corpse_names = type(unit.corpse) == "table" and unit.corpse or {unit.corpse}
     for _, corpse_name in pairs(corpse_names) do
       local corpse = data.raw["corpse"][corpse_name]

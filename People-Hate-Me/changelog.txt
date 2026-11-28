@@ -1,4 +1,12 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.3.4
+Date: 2026-11-28
+  Changes:
+    - Corpses and death effects of people, including the gunners in defensive positions, use the same icon as the living person. Nest and worm icons, and the ruins' icons, are still the bug pictures.
+    - The achievements "It stinks and they don't like it", "Pest control" and "Steamrolled" keep their names. (AI) Their pictures showed bugs, so they now use existing icons: the engineer, the stone wall (until the nests have an icon) and the tank.
+    - Deaths play the dirt footstep, once and louder, instead of the wet bug splatter. (AI) The base game has no separate body-fall sound, so this reuses the footstep.
+    - Nests and worms have a Factoriopedia scene of the building or position, the same kind of scene the biters already had. The main menu battles and the shoot-targeting tip already spawn enemies by name, so they show the mod's people and buildings. The creep around nests in the main menu is unchanged.
+---------------------------------------------------------------------------------------------------
 Version: 0.3.3
 Date: 2026-11-26
   Bugfixes:

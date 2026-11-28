@@ -15,6 +15,32 @@ function person.look(definition)
   return util.merge({definitions.tiers[definition.tier], definition})
 end
 
+-- The engineer's icon, badged with the tier's armor and, for gunmen, a gun.
+-- The same picture is used for the living person, their corpse and their death effect.
+function person.icons(look)
+  local layers = {{icon = "__core__/graphics/icons/entity/character.png"}}
+  if look.armor_icon then
+    table.insert(layers, {icon = "__base__/graphics/icons/" .. look.armor_icon .. ".png", scale = 0.25, shift = {8, 8}})
+  end
+  if look.role == "ranged" then
+    table.insert(layers, {icon = "__base__/graphics/icons/submachine-gun.png", scale = 0.25, shift = {-8, 8}})
+  end
+  return layers
+end
+
+-- The Factoriopedia scene a biter already gets: the entity standing on a checkerboard.
+-- zoom is chosen so the footprint fits the view.
+function person.standing_scene(name, zoom)
+  return
+  {
+    init =
+      "game.simulation.camera_zoom = " .. zoom .. "\n" ..
+      "game.simulation.camera_position = {0, 0}\n" ..
+      "game.surfaces[1].build_checkerboard{{-40, -40}, {40, 40}}\n" ..
+      "game.surfaces[1].create_entity{name = \"" .. name .. "\", position = {0, 0}}\n",
+  }
+end
+
 -- keep_runtime_tint leaves the colour mask to be tinted per entity at runtime
 -- (LuaEntity.color), which is how corpses get individual shades.
 local function dress(layer, look, body_tint, options)
