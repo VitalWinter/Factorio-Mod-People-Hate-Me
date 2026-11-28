@@ -19,38 +19,27 @@ civilization. Only how the game looks and sounds changes; it plays exactly like 
 ## Ready to do
 
 1. **Icons for nests and worms.** They still have bug icons, which show in Factoriopedia, the
-   kill statistics and alerts. (AI) Layer item icons (walls, floor tiles, a gun) into a house, a
-   block of flats and each position.
+   kill statistics and alerts, and so do the ruins and their death effects. People, their
+   corpses and the "Pest control" achievement (a stone wall until then) are done. (AI) Layer
+   item icons (walls, floor tiles, a gun) into a house, a block of flats and each position.
 2. **Ground around nests and worms.** They spawn creep decals, mushrooms, lichen and muddy
-   stumps around them. (AI) Swap these for trodden mud, paths and cleared ground (the
-   encampment sketch has a first try).
-3. **Remaining bug sounds.** The wet splatter on death. (AI) At least a body-fall thud when gore
-   is off. Nests and worms are silent now; (AI) a building could crumble with a stone-collapse
-   sound instead of just the debris explosion.
-4. (AI) **Test coverage.** Grow the gallery scenario and its automatic checks with each feature
+   stumps around them, including in the main menu battles. (AI) Swap these for trodden mud,
+   paths and cleared ground (the encampment sketch has a first try).
+3. (AI) **Test coverage.** Grow the gallery scenario and its automatic checks with each feature
    as it's built, not at the end. Exploratory visual tests go where they show among the Mod
    Scenarios, like the showroom.
-5. (AI) **Chimney smoke.** The houses and flats have chimneys; a thin trail of smoke from them
+4. (AI) **Chimney smoke.** The houses and flats have chimneys; a thin trail of smoke from them
    would make the settlements feel lived in, alongside the lit windows and street lamps. Only
    smoke that is drawn, not pollution or anything that affects the game.
-6. **Factoriopedia.** Every enemy has its own small simulation scene there. Check they look
-   right, especially the nests and worms.
-7. **Main menu and tips.** The main menu's background battles and one tips-and-tricks scene
-   include biters. Check they look right.
-8. **Leftover bug icons.** Corpse and death-effect prototypes still have bug icons, which show
-   up in places like the map editor.
-9. **Achievements.** Check whether their icons still show bugs. (AI) Keep the names ("Pest
-   control", "It stinks and they don't like it", "Steamrolled"), consistent with keeping the
-   enemy names.
-10. (AI) **Saves and multiplayer.** Test adding the mod to an existing save, removing it again,
-    and a multiplayer game, before anyone else plays it.
-11. (AI) **Compatibility.** Make sure Space Age (including captured spawners) and other enemy
-    mods (Armoured Biters, Rampant) don't break anything. Later, maybe a generic fallback that
-    dresses any unknown enemy as a person of the closest tier.
-12. (AI) **Mod portal release.** A 144x144 thumbnail (a crop from a gallery screenshot works), a
-    description that states the intent, screenshots, a license, version 1.0.0, upload. Needs
-    the framing question below answered first.
-13. (AI) **Translations.** Other languages for the settings text.
+5. (AI) **Saves and multiplayer.** Test adding the mod to an existing save, removing it again,
+   and a multiplayer game, before anyone else plays it.
+6. (AI) **Compatibility.** Make sure Space Age (including captured spawners) and other enemy
+   mods (Armoured Biters, Rampant) don't break anything. Later, maybe a generic fallback that
+   dresses any unknown enemy as a person of the closest tier.
+7. (AI) **Mod portal release.** A 144x144 thumbnail (a crop from a gallery screenshot works), a
+   description that states the intent, screenshots, a license, version 1.0.0, upload. Needs
+   the framing question below answered first.
+8. (AI) **Translations.** Other languages for the settings text.
 
 ## Needs more thought
 
@@ -96,7 +85,10 @@ of what it replaces.
    the visuals carry it alone. (AI) Leaning toward visuals only, to match keeping the names.
 6. (AI) **Settlement place names on the map.** Naming a place makes it a place, but this pulls
    against keeping the dehumanizing labels. (AI) Leaning toward leaving it out.
-7. **A bottle shadow that starts at the thrower's feet.** The stream draws the shadow on the
+7. (AI) **A sound when a building comes down.** Nests and positions no longer screech.
+   Destroying one already plays the debris explosion (a small explosion for a position, that
+   plus a medium explosion for a nest). A separate stone-collapse on top of that was not added.
+8. **A bottle shadow that starts at the thrower's feet.** The stream draws the shadow on the
    bottle's ground track, so it leaves the hand with the bottle and meets it at the landing. A
    stream cannot start that shadow lower, at the feet, and close the gap over the flight. An
    artillery shell and a grenade can hold the picture above its own shadow and bring them

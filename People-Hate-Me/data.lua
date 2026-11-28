@@ -1,5 +1,6 @@
 require("prototypes.people")
 require("prototypes.gore")
+require("prototypes.achievements")
 require("prototypes.settlements")
 require("prototypes.positions")
 

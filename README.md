@@ -12,7 +12,7 @@ The mod uses only assets that ship with the game. Enemy people are built from th
 own sprites, varied by size, clothing colour and armor. Their buildings are kitbashed from
 pieces of other base-game images: stone wall faces, floor tiles, furnace chimneys.
 
-## Current state (0.3.3)
+## Current state (0.3.4)
 
 | Enemy | Looks like | Attack |
 | --- | --- | --- |
@@ -25,8 +25,9 @@ pieces of other base-game images: stone wall faces, floor tiles, furnace chimney
 | Small / medium / big / behemoth worm | A gunner dressed like the spitter of that tier, on a mechanical platform (a gun turret's base) that's on the ground / raised on a brick plinth / on a concrete bunker / on a steel-plated bunker | The gunner stands at ease, readies themselves as enemies near, and turns to throw the same bottles as the spitters |
 | Destroyed worm | Wrecked position with the dead gunner, in their own shade. It fades out with the scorch | |
 
-Enemies bleed red, walk with footsteps, and no longer screech or call. Their icons show the
-engineer with an armor badge for the tier and a gun badge for spitters. Windows and street
+Enemies bleed red, walk with footsteps, and no longer screech or call. Dying plays that
+footstep once, instead of the wet bug splatter. Their icons show the engineer with an armor
+badge for the tier and a gun badge for spitters, and so do their corpses. Windows and street
 lamps light up at night. The game's names ("Small biter") are kept on purpose: the
 dehumanizing label next to a human body is part of the commentary.
 
@@ -82,6 +83,7 @@ People-Hate-Me/              the mod itself (this folder is what Factorio loads)
   prototypes/positions.lua   redraws worms as manned defensive positions, and their corpses as wrecks
   prototypes/bottles.lua     turns the spitters' and worms' acid into thrown bottles of goo
   prototypes/gore.lua        recolours blood and gore red; removes flesh when gore is off
+  prototypes/achievements.lua  replaces the three achievement pictures that show bugs
   control.lua                gives every fallen person their own shade of clothing colour
   locale/en/                 in-game text for the settings
   scenarios/gallery/         lineup of every enemy type and structure, used for testing
